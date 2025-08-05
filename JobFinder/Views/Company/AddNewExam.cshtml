@@ -1,0 +1,139 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout ="_LayoutAdmin";
+    var jobsId = ViewBag.jobAdId;
+}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- create-post.html  21 Nov 2019 04:05:02 GMT -->
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+  <title>Admin Dashboard Template</title>
+  <!-- General CSS Files -->
+  <link rel="stylesheet" href="~/Dashassets/css/app.min.css">
+  <link rel="stylesheet" href="~/Dashassets/bundles/summernote/summernote-bs4.css">
+  <link rel="stylesheet" href="~/Dashassets/bundles/jquery-selectric/selectric.css">
+  <link rel="stylesheet" href="~/Dashassets/bundles/bootstrap-tagsinput/dist/bootstrap-tagsinput.css">
+  <!-- Template CSS -->
+  <link rel="stylesheet" href="~/Dashassets/css/style.css">
+  <link rel="stylesheet" href="~/Dashassets/css/components.css">
+  <!-- Custom style CSS -->
+  <link rel="stylesheet" href="~/Dashassets/css/custom.css">
+  <link rel='shortcut icon' type='image/x-icon' href='~/Dashassets/img/favicon.ico' />
+</head>
+
+<body>
+  <div class="loader"></div>
+  <div id="app">
+   
+     
+      <!-- Main Content -->
+     
+        <section class="section">
+          <div class="section-body">
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h4>Create New Exam</h4>
+                  </div>
+                 <form action="AddNewExam" method="post" >
+                  <div class="card-body">
+                      <input type="text" hidden name="ids" value="@jobsId" class="form-control">
+                    <div class="form-group row mb-4">
+                      <label class="col-form-label text-md-right col-12 col-md-3 col-lg-3">Exam Title</label>
+                       
+                        <div class="col-sm-12 col-md-7">
+                        <input type="text" name="tit" class="form-control">
+                      </div>
+                      
+                    </div>
+                   
+
+                   <div class="form-group row mb-4">
+                      <label class="col-form-label text-md-right col-12 col-md-3 col-lg-3">Exam Duration</label>
+                      <div class="col-sm-12 col-md-7">
+                        <select class="form-control selectric" name="dur">
+                            <option value="null">Select Exam Duration</option>
+                             
+                                  <option value="15">15 Minutes</option>
+                                  <option value="20">20 Minutes</option>
+                                  <option value="25">25 Minutes</option>
+                                  <option value="30">30 Minutes</option>
+                        </select>
+                      </div>
+                    </div>
+
+                     <div class="form-group row mb-4">
+                      <label class="col-form-label text-md-right col-12 col-md-3 col-lg-3">Question</label>
+                      <div class="col-sm-12 col-md-7">
+                        <select class="form-control selectric" name="sum">
+                            <option value="null">Select Exam Question Summation</option>
+                             
+                                  <option value="5">5 Question</option>
+                                  <option value="10">10 Question</option>
+                                  <option value="15">15 Question</option>
+                                  <option value="20">20 Question</option>
+                                  <option value="25">25 Question</option>
+                        </select>
+                      </div>
+                    </div>
+                   
+
+
+                   <div class="form-group row mb-4">
+                      <label class="col-form-label text-md-right col-12 col-md-3 col-lg-3">Exam Notes</label>
+                      <div class="col-sm-12 col-md-7">
+                        <textarea class="summernote-simple" name="notes">
+
+                        </textarea>
+                      </div>
+                    </div>
+                    <div class="form-group row mb-4">
+                      <label class="col-form-label text-md-right col-12 col-md-3 col-lg-3">Pass Mark</label>
+                      <div class="col-sm-12 col-md-7">
+                        <input type="number" name="pass" class="form-control">
+                       
+                      </div>
+                    </div>
+
+                    
+                      <div class="col-sm-12 col-md-12" style="margin-left:190px;">
+                        <button class="col-8 btn btn-primary" type="submit">Save Exam</button>
+                      </div>
+                    
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+       
+      
+
+    
+ </div>
+  <!-- General JS Scripts -->
+  <script src="~/Dashassets/js/app.min.js"></script>
+  <!-- JS Libraies -->
+  <script src="~/Dashassets/bundles/summernote/summernote-bs4.js"></script>
+  <script src="~/Dashassets/bundles/jquery-selectric/jquery.selectric.min.js"></script>
+  <script src="~/Dashassets/bundles/upload-preview/assets/js/jquery.uploadPreview.min.js"></script>
+  <script src="~/Dashassets/bundles/bootstrap-tagsinput/dist/bootstrap-tagsinput.min.js"></script>
+  <!-- Page Specific JS File -->
+  <script src="~/Dashassets/js/page/create-post.js"></script>
+  <!-- Template JS File -->
+  <script src="~/Dashassets/js/scripts.js"></script>
+  <!-- Custom JS File -->
+  <script src="~/Dashassets/js/custom.js"></script>
+</body>
+
+
+<!-- create-post.html  21 Nov 2019 04:05:03 GMT -->
+</html>

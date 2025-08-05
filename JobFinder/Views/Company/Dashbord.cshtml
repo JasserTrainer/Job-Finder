@@ -1,0 +1,113 @@
+﻿@model JobFinder.Models.Company;
+@{
+    Layout ="_LayoutAdmin";
+}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- auth-register.html  21 Nov 2019 04:05:01 GMT -->
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+  <title>Dashbord</title>
+  <!-- General CSS Files -->
+  <link rel="stylesheet" href="~/Dashassets/css/app.min.css">
+  <link rel="stylesheet" href="~/Dashassets/bundles/jquery-selectric/selectric.css">
+  <!-- Template CSS -->
+  <link rel="stylesheet" href="~/Dashassets/css/style.css">
+  <link rel="stylesheet" href="~/Dashassets/css/components.css">
+  <!-- Custom style CSS -->
+  <link rel="stylesheet" href="~/Dashassets/css/custom.css">
+  <link rel='shortcut icon' type='image/x-icon' href='~/Dashassets/img/favicon.ico' />
+</head>
+
+<body>
+  <div class="loader"></div>
+  <div id="app">
+    <section class="section">
+      <div class="container-fluid mt-9">
+        <div class="row">
+          <div class="col-12 col-sm-12  col-md-12  col-lg-12  col-xl-12">
+            <div class="card card-primary">
+              <div class="card-header">
+                <h4>Manage Company Profile</h4>
+              </div>
+              <div class="card-body">
+                <form action="UpdateProfile" method="post" enctype="multipart/form-data">
+                  <div class="row">
+                    <div class="form-group col-6">
+                      <label for="">Profile Image</label>
+                      <br />
+                       <input id="" type="file" value="@Model.ProfileImage" class="form-control" name="imageforProfile" autofocus readonly>
+                       <br />
+                       <img src="~/Uploads/@Model.ProfileImage" alt="" height="280px;"  width="400px" style="margin-bottom:25px;"/>
+                     
+                    </div>
+                    <div class="form-group col-6">
+                      <label for="">Preview Video</label>
+                      <br />
+                      <input id="" type="file" value="@Model.PreviewVideoPath" class="form-control" name="videoforcompany" autofocus readonly>
+                       <br />
+                           <video src="~/Uploads/@Model.PreviewVideoPath" 
+                             width="400px" height="280" style="margin-bottom:25px;" controls>
+                           </video>
+                     
+                      
+                     
+                    </div>
+                    <br />
+                    <br />
+                    <br />
+                    <div class="form-group col-6">
+                      <label for="frist_name">Company Name</label>
+                      <input id="frist_name" type="text" value="@Model.Name" class="form-control" name="frist_name" autofocus readonly>
+                    </div>
+                    <div class="form-group col-6">
+                      <label for="last_name">Email</label>
+                      <input id="last_name" type="email" class="form-control" value="@Model.Email" name="last_name" readonly>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="email">Address</label>
+                    <input id="email" type="text" class="form-control" value="@Model.Address" name="address">
+                    <div class="invalid-feedback">
+                    </div>
+                  </div>
+                   <div class="form-group">
+                    <label for="email">Pio & Description</label>
+                    <input type="text" class="form-control text-center" value="@Model.Pio" name="pio" style="height:180px;">
+                    <div class="invalid-feedback">
+                    </div>
+                  </div>
+                  
+                  <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-lg btn-block">
+                      Save Changes
+                    </button>
+                  </div>
+                </form>
+              </div>
+             
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- General JS Scripts -->
+  <script src="~/Dashassets/js/app.min.js"></script>
+  <!-- JS Libraies -->
+  <script src="~/Dashassets/bundles/jquery-pwstrength/jquery.pwstrength.min.js"></script>
+  <script src="~/Dashassets/bundles/jquery-selectric/jquery.selectric.min.js"></script>
+  <!-- Page Specific JS File -->
+  <script src="~/Dashassets/js/page/auth-register.js"></script>
+  <!-- Template JS File -->
+  <script src="~/Dashassets/js/scripts.js"></script>
+  <!-- Custom JS File -->
+  <script src="~/Dashassets/js/custom.js"></script>
+</body>
+
+
+<!-- auth-register.html  21 Nov 2019 04:05:02 GMT -->
+</html>

@@ -1,0 +1,226 @@
+﻿@model JobFinder.Models.Customer;
+@{
+    Layout ="_LayoutAdmin";
+     //get Jobs List
+    var getlistskills = ViewBag.Funds1 as IEnumerable<JobFinder.Models.UserSkills>;
+    var getlistbadge = ViewBag.Funds2 as IEnumerable<JobFinder.Models.UserBadge>;
+    var getlistSocial = ViewBag.Funds3 as IEnumerable<JobFinder.Models.SocialMediaLinks>;
+    var getlistexp = ViewBag.Funds4 as IEnumerable<JobFinder.Models.CustomerExperinces>;
+    var getlistlogins = ViewBag.Funds5 as IEnumerable<JobFinder.Models.Login>;
+}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- auth-register.html  21 Nov 2019 04:05:01 GMT -->
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+  <title>Admin Dashboard Template</title>
+  <!-- General CSS Files -->
+  <link rel="stylesheet" href="~/Dashassets/css/app.min.css">
+  <link rel="stylesheet" href="~/Dashassets/bundles/jquery-selectric/selectric.css">
+  <!-- Template CSS -->
+  <link rel="stylesheet" href="~/Dashassets/css/style.css">
+  <link rel="stylesheet" href="~/Dashassets/css/components.css">
+  <!-- Custom style CSS -->
+    <link rel="stylesheet" href="~/Dashassets/css/app.min.css">
+  <link rel="stylesheet" href="~/Dashassets/bundles/bootstrap-social/bootstrap-social.css">
+  <link rel="stylesheet" href="~/Dashassets/bundles/summernote/summernote-bs4.css">
+  <!-- Template CSS -->
+  <link rel="stylesheet" href="~/Dashassets/css/style.css">
+  <link rel="stylesheet" href="~/Dashassets/css/components.css">
+  <!-- Custom style CSS -->
+  <link rel="stylesheet" href="~/Dashassets/css/custom.css">
+  <link rel="stylesheet" href="~/Dashassets/css/custom.css">
+  <link rel='shortcut icon' type='image/x-icon' href='~/Dashassets/img/favicon.ico' />
+</head>
+
+<body>
+  <div class="loader"></div>
+  <div id="app">
+          <section class="section">
+          <div class="section-body">
+            <div class="row mt-sm-4">
+              <div class="col-12 col-md-12 col-lg-4">
+                <div class="card author-box">
+                  <div class="card-body">
+                    <div class="author-box-center">
+                      <img alt="image" src="" class="rounded-circle author-box-picture">
+                      <div class="clearfix"></div>
+                      <div class="author-box-name">
+                        <a href="#">@Model.Name</a>
+                      </div>
+                      <div class="author-box-job">@Model.JobTitle</div>
+                    </div>
+                    <div class="text-center">
+                      <div class="author-box-description">
+                        <p>
+                          @Model.Pio
+                        </p>
+                      </div>
+                     <div class="mb-2 mt-3">
+                        <div class="text-small font-weight-bold">Follow Hasan On</div>
+                      </div>
+                        @foreach(var soc in getlistSocial)
+                 {
+                      <a href="@soc.FaceBookLink" class="btn btn-social-icon mr-1 btn-facebook">
+                        <i class="fab fa-facebook-f"></i>
+                      </a>
+                      <a href="@soc.TwitterLink" class="btn btn-social-icon mr-1 btn-twitter">
+                        <i class="fab fa-twitter"></i>
+                      </a>
+                      <a href="@soc.GitHubLink" class="btn btn-social-icon mr-1 btn-github">
+                        <i class="fab fa-github"></i>
+                      </a>
+                      <a href="@soc.LinkdeInLink" class="btn btn-social-icon mr-1 btn-instagram">
+                        <i class="fab fa-linkedin"></i>
+                      </a>
+                      }
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-header">
+                    <h4>Personal Details</h4>
+                  </div>
+                  <div class="card-body">
+                    <div class="py-4">
+                      <p class="clearfix">
+                        <span class="float-left">
+                          Birth Date
+                        </span>
+                        <span class="float-right text-muted">
+                         @Model.BirthDate
+                        </span>
+                      </p>
+                      <p class="clearfix">
+                        <span class="float-left">
+                          Phone
+                        </span>
+                        <span class="float-right text-muted">
+                          @Model.PhoneNumber
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-header">
+                    <h4>Skills</h4>
+                  </div>
+                  <div class="card-body">
+                    <ul class="list-unstyled user-progress list-unstyled-border list-unstyled-noborder">
+                      @foreach(var s in getlistskills){  
+                      <li class="media">
+                        <div class="media-body">
+                          <div class="media-title">@s.types.Name</div>
+                        </div>
+                        <div class="media-progressbar p-t-10">
+                          <div class="progress" data-height="6">
+                            <div class="progress-bar bg-primary" data-width="100%"></div>
+                          </div>
+                        </div>
+                      </li>
+                      }
+                      @foreach(var b in getlistbadge){  
+                      <li class="media">
+                        <div class="media-body">
+                          <div class="media-title">@b.types.Name</div>
+                        </div>
+                        <div class="media-progressbar p-t-10">
+                          <div class="progress" data-height="6">
+                            <div class="progress-bar bg-success" data-width="100%"></div>
+                          </div>
+                        </div>
+                      </li>
+                      }
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-12 col-lg-8">
+                <div class="card">
+                  <div class="padding-20">
+                    <ul class="nav nav-tabs" id="myTab2" role="tablist">
+                      <li class="nav-item">
+                        <a class="nav-link active" id="home-tab2" data-toggle="tab" href="#about" role="tab"
+                          aria-selected="true">About</a>
+                      </li>
+                      
+                    </ul>
+                    <div class="tab-content tab-bordered" id="myTab3Content">
+                      <div class="tab-pane fade show active" id="about" role="tabpanel" aria-labelledby="home-tab2">
+                        <div class="row">
+                          <div class="col-md-3 col-6 b-r">
+                            <strong>Full Name</strong>
+                            <br>
+                            <p class="text-muted">@Model.Name</p>
+                          </div>
+                          <div class="col-md-3 col-6 b-r">
+                            <strong>Mobile</strong>
+                            <br>
+                            <p class="text-muted">@Model.PhoneNumber</p>
+                          </div>
+
+                          <div class="col-md-3 col-6 b-r">
+                            <strong>Email</strong>
+                            <br>@foreach(var l in getlistlogins)
+             {
+                            <p class="text-muted">@l.Email</p>
+             }
+                          </div>
+                          <div class="col-md-3 col-6">
+                            <strong>Location</strong>
+                            <br>
+                            <p class="text-muted">@Model.Address</p>
+                          </div>
+                        </div>
+                        <p class="m-t-30">
+                            @Model.Pio
+                        </p>
+                       
+                        <div class="section-title">Education</div>
+                        <ul> @foreach(var w in getlistexp){
+            @if(w.ExperinceTypeId ==2 ){
+                          <li>
+                              @w.Title At @w.Orgnaization  In @w.City
+                          </li>
+            }}
+                        </ul>
+                        <div class="section-title">Experience</div>
+                        <ul>                        <ul> @foreach(var w in getlistexp){
+            @if(w.ExperinceTypeId ==1){
+                          <li>
+                              @w.Title At @w.Orgnaization  In @w.City
+                          </li>
+            }}
+                          
+                          
+                         
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+  </div>
+  <!-- General JS Scripts -->
+  <script src="~/Dashassets/js/app.min.js"></script>
+  <!-- JS Libraies -->
+  <script src="~/Dashassets/bundles/jquery-pwstrength/jquery.pwstrength.min.js"></script>
+  <script src="~/Dashassets/bundles/jquery-selectric/jquery.selectric.min.js"></script>
+  <!-- Page Specific JS File -->
+  <script src="~/Dashassets/js/page/auth-register.js"></script>
+  <!-- Template JS File -->
+  <script src="~/Dashassets/js/scripts.js"></script>
+  <!-- Custom JS File -->
+  <script src="~/Dashassets/js/custom.js"></script>
+</body>
+
+
+<!-- auth-register.html  21 Nov 2019 04:05:02 GMT -->
+</html>

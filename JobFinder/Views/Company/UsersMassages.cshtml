@@ -1,0 +1,98 @@
+﻿@model IEnumerable<JobFinder.Models.CompanyQueryMassages>;
+@{
+    Layout ="_LayoutAdmin";
+}
+<!DOCTYPE html>
+<html lang="en">
+<!-- auth-register.html  21 Nov 2019 04:05:01 GMT -->
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+  <title>Dashbord</title>
+  <!-- General CSS Files -->
+  <link rel="stylesheet" href="~/Dashassets/css/app.min.css">
+  <link rel="stylesheet" href="~/Dashassets/bundles/jquery-selectric/selectric.css">
+  <!-- Template CSS -->
+  <link rel="stylesheet" href="~/Dashassets/css/style.css">
+  <link rel="stylesheet" href="~/Dashassets/css/components.css">
+  <!-- Custom style CSS -->
+  <link rel="stylesheet" href="~/Dashassets/css/custom.css">
+  <link rel='shortcut icon' type='image/x-icon' href='~/Dashassets/img/favicon.ico' />
+</head>
+
+<body>
+  <div class="loader"></div>
+  <div id="app">
+           <!-- Main Content -->
+   
+      <section class="section">
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header">
+                  <h4>Last Users Query / Massages </h4>
+                  <div class="card-header-form">
+                    <form>
+                      <div class="input-group">
+                        <input type="text" class="form-control" style="width:280px;" placeholder="Search For Specific Job Title">
+                        <div class="input-group-btn">
+                          <button class="btn btn-primary" style="height:30px; margin-top:2px;"><i class="fas fa-search"></i></button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-striped">
+                      <tr>
+                        
+                        <th>User Name</th>
+                        <th>Massages</th>                    
+                        <th>Massage Date</th>
+                        <th>Replay</th>
+                      </tr>
+                                         @foreach (var item in Model)
+                      {
+                      <tr>
+                       
+                        <td>@item.Customer.Name</td>
+                      
+                        
+                        <td>
+                            @item.CustomerQuery.QueryText
+                        </td>
+                      
+                       
+                        <td>@item.CustomerQuery.CreationDate</td>
+                        
+                       
+                        <td><a href="mailto:@item.login.Email" class="btn btn-outline-success">Replay Via Email</a></td>
+                      </tr>   
+                      }   
+                      
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        
+        </section>
+  </div>
+  <!-- General JS Scripts -->
+  <script src="~/Dashassets/js/app.min.js"></script>
+  <!-- JS Libraies -->
+  <script src="~/Dashassets/bundles/jquery-pwstrength/jquery.pwstrength.min.js"></script>
+  <script src="~/Dashassets/bundles/jquery-selectric/jquery.selectric.min.js"></script>
+  <!-- Page Specific JS File -->
+  <script src="~/Dashassets/js/page/auth-register.js"></script>
+  <!-- Template JS File -->
+  <script src="~/Dashassets/js/scripts.js"></script>
+  <!-- Custom JS File -->
+  <script src="~/Dashassets/js/custom.js"></script>
+</body>
+
+
+<!-- auth-register.html  21 Nov 2019 04:05:02 GMT -->
+</html>

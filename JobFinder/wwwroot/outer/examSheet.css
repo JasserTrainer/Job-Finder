@@ -1,0 +1,9 @@
+﻿.ques {
+    background-color: #fff;
+    z-index: 100000000000000000000;
+    padding: 6px;
+    border: 1px solid black;
+    border-radius: 15px;
+    height: 400px;
+    text-align: start;
+}

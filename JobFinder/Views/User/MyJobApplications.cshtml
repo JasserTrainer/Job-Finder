@@ -1,0 +1,58 @@
+﻿@model IEnumerable<JobFinder.Models.JobApps>
+@{
+	   Layout = "_LayoutUser";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ 
+</head>
+<body>
+    <section class="ftco-section">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-6 text-center mb-5">
+					<h2 class="heading-section">My Job Applications</h2>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="table-wrap">
+						
+						<table class="table" style="margin-bottom:400px;">
+						  <thead class="thead-dark">
+						    <tr>
+						      <th>Job Title</th>
+						      <th>Status</th>
+						      <th>Notes/Reponse</th>
+						      <th>Last Update</th>
+						     
+						    </tr>
+						  </thead>
+						  <tbody>
+						    @foreach(var job in Model){
+						    <tr class="alert" role="alert">
+						     
+						      <td>@job.titles.Title</td>
+						      <td>@job.status.Title</td>
+						      <td>@job.applications.Notes</td>
+							  <td>@job.applications.LastUpdate</td>
+						     
+							 
+						      
+				         
+						    </tr>
+							}
+						  </tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

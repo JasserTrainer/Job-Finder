@@ -1,0 +1,160 @@
+﻿@model Tuple<IEnumerable<JobFinder.Models.UserPost>,IEnumerable<JobFinder.Models.UserComment>>;
+@{
+    Layout = "_LayoutUser";
+    //get Jobs List
+    var getlist = ViewBag.PostLikes as IEnumerable<JobFinder.Models.PostLike>;
+    var id = ViewBag.cusId;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <link rel="stylesheet" href="~/outer/blog.css" />
+</head>
+<body class="bg-white">
+    <div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-center row">
+        <div class="col-md-8">
+            <div class="feed">
+                <form action="PublishPost" method="post" enctype="multipart/form-data">
+                <div class="share border bg-white">
+                    <div class="d-flex flex-row inputs p-2 py-4"><img class="rounded-circle" src="~/infos/images/teachers/t-1.jpg" width="40">
+                        <input type="text" class="border-0 form-control share-input" name="body"  placeholder="Share your thoughts"></div>
+                    <div class="d-flex flex-row justify-content-between border-top">
+                        <div class="d-flex flex-row publish-options">
+                            <div class="align-items-center border-right p-2 share"><i class="fa fa-camera text-black-50"></i>
+                                <span class="ml-1">Upload Photo</span>
+                            <input type="file" name="Image" placeholder="Upload Image" />    
+                            </div>
+                           
+                        </div>
+                        <div class="publish-button">
+                            <div class="align-items-center border-left p-2 px-5  publish">
+                              <button type="submit" class="  btn-outline-primary  col-12">
+                                <i class="far fa-paper-plane"></i>
+                            <span class="ml-1">Publish</span>
+                       </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </form>
+            </div>
+        </div>
+        <div class="container mt-5">
+    <div class="d-flex justify-content-center row">
+        @foreach(var item in Model.Item1){
+          <div class="col-md-8" style="margin-bottom:30px;">
+            <div class="d-flex flex-column comment-section border">
+                <div class="bg-white p-2">
+                    <div class="d-flex flex-row user-info"><img class="rounded-circle" src="~/Uploads/@item.customers.ProfileImagePath" width="40">
+                        <div class="d-flex flex-column justify-content-start ml-2"><span class="d-block font-weight-bold name">@item.customers.Name</span><span class="date text-black-50">@item.customers.JobTitle</span></div>
+                    </div>
+
+                    <div class="mt-2">
+                        <p class="comment-text offset-1">@item.posts.Body</p>
+                    </div>
+                                    @if (@item.posts.SharedImagePath != null)
+                                    {
+                                        <div class="mt-2 offset-1">
+                                              <img src="~/Uploads/@item.posts.SharedImagePath" class="" />
+                                          </div> 
+                                    }
+                                </div>
+                <div class="row">
+                   <div class="btn-group" role="group" aria-label="Basic example">
+                      
+                         <button class="btn-md btn-outline-primary offset-1 col-3">
+                               <span class="ml-1" >Like</span>
+                                <i class="fa fa-thumbs-up"></i>
+                              <a role="button" asp-action="UnlikePost" asp-route-id="@item.posts.PostId" >
+                                  Now 
+                            
+                            
+                              
+                           </a>
+                         </button>
+                         
+                                                
+                                            
+                       <div class="accordion col-4" id="accordionExample">
+                          <!--<div class="card">
+                           <div class="card-header" id="headingOne">
+                            <h5 class="mb-0">-->
+                               <button class="col-12 btn-outline-primary " type="button" data-toggle="collapse" data-target="#@item.posts.PostId" aria-expanded="true" aria-controls="collapseOne">
+                                    <i class="fa fa-commenting"></i>
+                                     <span class="ml-1">Comment</span>
+                               </button>
+                           <!-- </h5>
+                           </div>
+                        </div>-->
+                       </div>
+                        
+                         <button type="button" class="  btn-outline-primary  col-3">
+                                 <i class="fa fa-share"></i>
+                            <span class="ml-1">Share</span>
+                       </button>
+                 </div>
+                      
+                   </div>
+                </div>
+                   <div id="@item.posts.PostId" class="collapse" aria-labelledby="headingOne" data-parent="#accordionExample">
+                     <div class="bg-light p-2">
+                <form action="PostComment" method="post">
+                    <div class="d-flex flex-row align-items-start">
+                        <img class="rounded-circle" src="~/Uploads/@item.customers.ProfileImagePath" width="40">
+                         <input type="type" name="postId" value="@item.posts.PostId" hidden />
+                        <textarea class="form-control ml-1 shadow-none textarea" name="text" placeholder="Write You Comment Here"></textarea>
+                        </div>
+                    <div class="mt-2 text-right">
+                        <button class="btn-primary btn-sm shadow-none" type="submit">
+                            Post comment
+                         </button>
+                     </div>
+                     </form>
+                     
+                         
+                             <div class="row">
+                                <div class="col-md-12">
+                                   <div class="card">
+                                      <div class="card-body">
+                                       </div>
+                                       @foreach (var com in Model.Item2)
+                                      {
+                                          
+                                      @if(item.posts.PostId == com.comments.PostId){
+                                        <div class="comment-widgets m-b-20">
+                                        <div class="d-flex flex-row comment-row">
+                                              <div class="p-2"><span class="round">
+                                                  <img src="~/Uploads/@com.customers.ProfileImagePath" alt="user" width="50"></span>
+                                               </div>
+                                         <div class="comment-text w-190">
+                                         <h5>@com.customers.Name</h5>
+                                         
+                                             <p class="col-12 text-wrap" style="width:100%;">@com.comments.Comment</p>
+                                          </div>
+                                       </div>
+                                     </div>
+                                     }
+                                     }
+                                     <hr />
+                                </div>
+                                </div>
+        
+                              </div>
+
+                     </div>
+                     
+                   </div>
+               </div>
+               <br />
+                <br />
+                 <br />
+               }
+            </div>
+        </div>
+</body>
+</html>

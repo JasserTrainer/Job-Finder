@@ -1,0 +1,67 @@
+﻿@model IEnumerable<JobFinder.Models.Service>
+@{
+	   Layout = "_LayoutUser";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ 
+</head>
+<body>
+    <section class="ftco-section">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-6 text-center mb-5">
+					<h2 class="heading-section">Manage Experinces</h2>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="table-wrap">
+						<div>
+							<button class="btn">Add New Experinces</button>
+						</div>
+						<table class="table">
+						  <thead class="thead-dark">
+						    <tr>
+						      <th>Title</th>
+						      <th>Start</th>
+						      <th>End</th>
+						      <th>Organization</th>
+						      <th>Edit</th>
+							  <th>Delete</th>
+						    </tr>
+						  </thead>
+						  <tbody>
+						    <tr class="alert" role="alert">
+						     
+						      <td>Mark</td>
+						      <td>Otto</td>
+						      <td>markotto@email.com</td>
+							   <td>markotto@email.com</td>
+						      <td>
+								<a  class=" btn-outline-warning" role="button" style="padding:9px; border:1px solid yellow;">
+									<i class="far fa-edit"></i>
+							    </a>
+							  </td>
+							   <td>
+								<a  class=" btn-outline-danger" role="button" style="padding:9px; border:1px solid red;">
+									<i class="fas fa-trash-alt"></i>
+							    </a>
+							  </td>
+						      
+				         
+						    </tr>
+						  </tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

@@ -1,0 +1,80 @@
+﻿@{
+    Layout = "_LayoutUser";
+}  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="~/outer/register.css" />
+</head>
+<body>
+    <div class="container-fluid px-2 px-md-4 py-5 mx-auto">
+    <div class="card card0 border-0">
+        <div class="row d-flex">
+            <div class="col-lg-5">
+                <div class="card1">
+                    <div class="row px-3 justify-content-center mt-4 mb-5">
+                        <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+
+                            <div class="carousel-inner">
+                               <img src="~/images/1.jpg" style="border-raduis:25px; margin-top:22px;  margin-left:5px; width:500px;" />
+
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <form action="AddExper" method="post">
+                <div class="card2 card border-0 px-4 px-sm-5 py-5"> <small class="text-right mb-3"></small>
+                    
+                    <p class="mb-4 text-sm">Update Your Cv/Profile and Add New Expernices</p>
+                    <div class="row px-3"> <label class="mb-0">
+                            <h6 class="mb-0 text-sm">Job Title</h6>
+                        </label> <input type="text" name="title" placeholder="Junior Developer"> </div>
+                    <div class="row px-3"> 
+                        <label class="mb-0">
+                            <h6 class="mb-0 text-sm">Description</h6>
+                        </label> 
+                        <input type="text" name="description" placeholder="Working in DEvelopment Department"> 
+                    </div>
+                    <div class="row px-3"> 
+                        <label class="mb-0">
+                            <h6 class="mb-0 text-sm">Start At</h6>
+                        </label> 
+                        <input type="number" name="start" placeholder="2020"> 
+                    </div>
+                                        <div class="row px-3"> 
+                        <label class="mb-0">
+                            <h6 class="mb-0 text-sm">End At</h6>
+                        </label> 
+                        <input type="number" name="end" placeholder="2022" > 
+                    </div>
+                    <div class="row px-3"> 
+                        <label class="mb-0">
+                            <h6 class="mb-0 text-sm">Orgnization / Company</h6>
+                        </label> 
+                        <input type="text" name="organization" placeholder="Harmony Techniqal Solutions"> 
+                    </div>
+                    <div class="row px-3"> 
+                        <label class="mb-0">
+                            <h6 class="mb-0 text-sm">Working Place</h6>
+                        </label> 
+                        <input type="text" name="city" placeholder="Amman - Jordan"> 
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-md-6"> 
+                            <button class="btn-blue text-center mb-1 py-2" type="submit">Save & Continue</button>
+                        </div>
+                    </div>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+   </div>
+</body>
+</html>

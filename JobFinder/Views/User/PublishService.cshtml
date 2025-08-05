@@ -1,0 +1,85 @@
+﻿  @{
+    Layout = "_LayoutUser";
+        //get Jobs Filltering Options List
+    var getlistType = ViewBag.Types as IEnumerable<JobFinder.Models.ServiceType>;
+    var getlistpays = ViewBag.Pays as IEnumerable<JobFinder.Models.PayRange>;
+}  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="~/outer/register.css" />
+</head>
+<body>
+    <div class="container-fluid px-2 px-md-4 py-5 mx-auto">
+    <div class="card card0 border-0">
+        <div class="row d-flex">
+            <div class="col-lg-5">
+                <div class="card1">
+                    <div class="row px-3 justify-content-center mt-4 mb-5">
+                        <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+
+                            <div class="carousel-inner">
+                               <img src="https://image.freepik.com/free-vector/organic-flat-customer-support-illustration_23-2148897720.jpg" style="border-raduis:25px; margin-top:22px;  margin-left:5px; width:500px;" />
+
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <form action="PublishService" method="post">
+                <div class="card2 card border-0 px-4 px-sm-5 py-5"> 
+  
+                    
+                    <p class="mb-4 text-sm">Publish Your Service And Get Customers</p>
+                       <div class="row px-3"> 
+                        <label class="mb-0">
+                            Service Type
+                        </label> 
+                        <select class="col-12" style="border-radius:25px;" name="type"> 
+                            <option class="col-12" value="null">Select Service Type</option>
+                             @foreach (var item in getlistType)
+                             {
+                                    <option class="col-12" value="@item.ServiceTypeId">@item.Name</option>
+                             }
+                        </select>
+                    </div>
+
+                     <div class="row px-3"> 
+                        <label class="mb-0">
+                            Service Pay Range
+                        </label> 
+                        <select class="col-12" style="border-radius:25px;" name="pay"> 
+                            <option class="col-12">Select Pay Range</option>
+                                @foreach (var item in getlistpays)
+                             {
+                                    <option class="col-12" value="@item.PayRangeId">@item.Minumum -  @item.Maximum</option>
+                             }
+                        </select>
+                    </div>
+                    <br />
+                     <br />
+                    <div class="row px-3"> <label class="mb-0">
+                            <h6 class="mb-0 text-sm">Description</h6>
+                        </label>
+                        <textarea placeholder="Type Here" name="description" style="margin-bottom:20px; border-radius:10px;">
+
+                        </textarea>
+                    </div>
+                
+                    <div class="row mb-4">
+                        <div class="col-md-6"> <button class="btn-blue text-center mb-1 py-2" type="submit">Publish Service</button>
+                        </div>
+                    </div>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
